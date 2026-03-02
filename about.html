@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - TARUN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* SAME CSS AS PREVIOUS PAGES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b69 100%);
+            color: #fff; overflow-x: hidden; line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        /* NAVBAR */
+        .navbar { 
+            position: fixed; top: 0; width: 100%; 
+            background: rgba(15, 15, 35, 0.95); backdrop-filter: blur(20px); 
+            z-index: 1000; padding: 20px 0; 
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { 
+            font-size: 2.2rem; font-weight: 800; 
+            background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; letter-spacing: 2px; 
+        }
+        .nav-links { display: flex; list-style: none; gap: 40px; }
+        .nav-links a { 
+            color: #fff; text-decoration: none; font-weight: 500; 
+            font-size: 1rem; position: relative; transition: color 0.3s ease; 
+        }
+        .nav-links a.active, .nav-links a:hover { color: #00d4ff; }
+        .nav-links a::after { 
+            content: ''; position: absolute; bottom: -5px; left: 0; 
+            width: 0; height: 2px; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            transition: width 0.3s ease; 
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { 
+            width: 45px; height: 45px; background: rgba(255,255,255,0.1); 
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; color: #fff; 
+            text-decoration: none; transition: all 0.3s ease; backdrop-filter: blur(10px); 
+        }
+        .social-icons a:hover { 
+            background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,255,0.4); 
+        }
+
+        /* HERO */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding-top: 100px; overflow: hidden; }
+        .hero::before { 
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ff00ff" stop-opacity="0.1"/><stop offset="100%" stop-color="%2300d4ff" stop-opacity="0.05"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23a)"/><circle cx="200" cy="300" r="100" fill="%2300d4ff" opacity="0.1"/><circle cx="800" cy="700" r="150" fill="%23ff00ff" opacity="0.08"/></svg>'); 
+            animation: float 20s ease-in-out infinite; 
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+        .hero-content { 
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; 
+            align-items: center; position: relative; z-index: 2; max-width: 1400px; 
+            margin: 0 auto; padding: 0 20px; 
+        }
+        .hero-text h1 { 
+            font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; margin-bottom: 20px; 
+            background: linear-gradient(45deg, #fff 0%, #00d4ff 50%, #ff00ff 100%); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; line-height: 1.1; 
+        }
+        .hero-text p { font-size: 1.4rem; margin-bottom: 30px; opacity: 0.9; max-width: 500px; }
+        .hero-image img { 
+            width: 100%; height: 600px; object-fit: cover; border-radius: 30px; 
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.2); 
+        }
+
+        /* MOVABLE BLOCKS SECTION */
+        .about-blocks { padding: 120px 0; position: relative; }
+        .section-title { 
+            text-align: center; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; 
+            margin-bottom: 80px; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; 
+        }
+        .blocks-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; max-width: 1200px; margin: 0 auto; 
+        }
+        .block-card { 
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 25px; 
+            padding: 40px 30px; text-align: center; cursor: grab; 
+            transition: all 0.4s ease; position: relative; overflow: hidden; 
+            transform: translateZ(0); 
+        }
+        .block-card:active { cursor: grabbing; }
+        .block-card:hover { 
+            transform: translateY(-15px) scale(1.02); 
+            background: rgba(255,255,255,0.15); 
+            box-shadow: 0 30px 60px rgba(0,212,255,0.4); 
+        }
+        .block-icon { 
+            font-size: 3.5rem; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            margin-bottom: 20px; display: block; 
+        }
+        .block-card h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 15px; }
+        .block-card p { opacity: 0.9; line-height: 1.7; }
+
+        /* TIMELINE */
+        .timeline { padding: 120px 0; position: relative; }
+        .timeline-container { max-width: 800px; margin: 0 auto; position: relative; }
+        .timeline-item { 
+            display: flex; align-items: center; margin-bottom: 60px; 
+            opacity: 0; transform: translateX(-50px); transition: all 0.8s ease; 
+        }
+        .timeline-item.visible { opacity: 1; transform: translateX(0); }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-item:nth-child(even) .timeline-content { text-align: right; }
+        .timeline-content { flex: 1; padding: 30px; }
+        .timeline-dot { 
+            width: 20px; height: 20px; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            border-radius: 50%; position: relative; z-index: 2; box-shadow: 0 0 20px rgba(0,212,255,0.5); 
+        }
+        .timeline-line { 
+            position: absolute; top: 10px; left: 10px; width: 4px; height: 100vh; 
+            background: linear-gradient(to bottom, #00d4ff, #ff00ff); transform: translateY(-50%); 
+        }
+
+        /* STATS */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .stat-card { text-align: center; }
+        .stat-number { font-size: 4rem; font-weight: 800; background: linear-gradient(45deg, #00d4ff, #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        
+        @media (max-width: 1024px) { .hero-content { grid-template-columns: 1fr; gap: 60px; text-align: center; } .hero-image img { height: 400px; } }
+        @media (max-width: 768px) { .nav-container { flex-direction: column; gap: 20px; } .nav-links { order: 3; flex-wrap: wrap; justify-content: center; } .social-icons { order: 2; } }
+        .fade-in { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> | 
+        <a href="about.html">About</a> | 
+        <a href="services.html">Services</a> | 
+        <a href="contact.html">Contact</a>
+        <a href="payments.html">Payments</a>
+    </nav>
+    <!-- NAVBAR (About Active) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">TARUN</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="payments.html">Payments</a></li>
+                </ul>
+                <div class="social-icons">
+    <!-- 👇 APNE REAL LINKS YAHAN DAALO 👇 -->
+    <a href="https://linkedin.com/in/tarunsharma" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://instagram.com/tarunsharma" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://snapchat.com/add/taruns2713" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="https://youtube.com/shorts/EhcCorjycZo?si=7GXLBbYGv0xU5Kcg" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://github.com/tarunsharma" target="_blank"><i class="fab fa-github"></i></a>
+</div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <h1>About Me</h1>
+                <p>B.Sc Vocational Student | Frontend Developer from Meerut, UP<br>2+ Years Crafting Responsive Websites with Modern Tech</p>
+            </div>
+            <div class="hero-image fade-in">
+                <!-- YAHAN APNI PHOTO LAGA DO -->
+                <img src="imgtarun.jpeg" alt="TARUN - Frontend Developer">
+            </div>
+        </div>
+    </section>
+
+    <!-- MOVABLE BLOCKS -->
+    <section class="about-blocks">
+        <div class="container">
+            <h2 class="section-title fade-in">Who Am I?</h2>
+            <div class="blocks-grid">
+                <div class="block-card fade-in" draggable="true">
+                    <i class="fas fa-code block-icon"></i>
+                    <h3>Frontend Developer</h3>
+                    <p>HTML5, CSS3, JavaScript, React, Tailwind CSS expert with passion for pixel-perfect designs</p>
+                </div>
+                <div class="block-card fade-in" draggable="true">
+                    <i class="fas fa-graduation-cap block-icon"></i>
+                    <h3>Student</h3>
+                    <p>B.Sc Vocational at Dr. Bhimrao Ambedkar University, Agra. Learning advanced web technologies</p>
+                </div>
+                <div class="block-card fade-in" draggable="true">
+                    <i class="fas fa-rocket block-icon"></i>
+                    <h3>Problem Solver</h3>
+                    <p>2+ years coding experience. Love turning complex challenges into smooth user experiences</p>
+                </div>
+                <div class="block-card fade-in" draggable="true">
+                    <i class="fas fa-map-marker-alt block-icon"></i>
+                    <h3>From Meerut</h3>
+                    <p>Building IT solutions from Meerut, Uttar Pradesh. Ready for freelance & startup projects</p>
+                </div>
+                <div class="block-card fade-in" draggable="true">
+                    <i class="fas fa-palette block-icon"></i>
+                    <h3>UI/UX Enthusiast</h3>
+                    <p>Glassmorphism, Neumorphism, CSS animations - staying ahead of design trends</p>
+                </div>
+                <div class="block-card fade-in" draggable="true">
+                    <i class="fas fa-clock block-icon"></i>
+                    <h3>Always Learning</h3>
+                    <p>Next.js, Three.js, WebAssembly, PWAs - constantly exploring new technologies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline">
+        <div class="container">
+            <h2 class="section-title fade-in">My Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2023 - Started Coding</h3>
+                        <p>Began learning HTML, CSS, JavaScript during B.Sc Vocational studies</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2024 - First Projects</h3>
+                        <p>Built calculator apps, to-do lists, responsive portfolios</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2025 - React & Freelance</h3>
+                        <p>Mastered React.js, started freelance frontend development</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2026 - Portfolio Ready</h3>
+                        <p>Launching professional portfolio & home-based IT startup</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Fade-in animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Draggable blocks
+        const blocks = document.querySelectorAll('.block-card');
+        blocks.forEach(block => {
+            block.addEventListener('mousedown', () => {
+                block.style.transition = 'none';
+                block.style.transform = 'scale(0.98)';
+            });
+            block.addEventListener('mouseup', () => {
+                block.style.transition = 'all 0.4s ease';
+                block.style.transform = 'scale(1)';
+            });
+        });
+
+        // Mouse move parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            const blocks = document.querySelectorAll('.block-card');
+            blocks.forEach((block, index) => {
+                const speed = (index + 1) * 0.02;
+                block.style.transform = `translate(${mouseX * speed * 20}px, ${mouseY * speed * 20}px) scale(1)`;
+            });
+        });
+    </script>
+</body>
+</html>

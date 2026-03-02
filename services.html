@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - TARUN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* SAME CSS AS HOME PAGE - COPY FROM index.html */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b69 100%);
+            color: #fff; overflow-x: hidden; line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        .navbar { 
+            position: fixed; top: 0; width: 100%; 
+            background: rgba(15, 15, 35, 0.95); backdrop-filter: blur(20px); 
+            z-index: 1000; padding: 20px 0; 
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { 
+            font-size: 2.2rem; font-weight: 800; 
+            background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; letter-spacing: 2px; 
+        }
+        .nav-links { display: flex; list-style: none; gap: 40px; }
+        .nav-links a { 
+            color: #fff; text-decoration: none; font-weight: 500; 
+            font-size: 1rem; position: relative; transition: color 0.3s ease; 
+        }
+        .nav-links a.active, .nav-links a:hover { color: #00d4ff; }
+        .nav-links a::after { 
+            content: ''; position: absolute; bottom: -5px; left: 0; 
+            width: 0; height: 2px; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            transition: width 0.3s ease; 
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { 
+            width: 45px; height: 45px; background: rgba(255,255,255,0.1); 
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; color: #fff; 
+            text-decoration: none; transition: all 0.3s ease; backdrop-filter: blur(10px); 
+        }
+        .social-icons a:hover { 
+            background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,255,0.4); 
+        }
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 100px; }
+        .hero::before { 
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ff00ff" stop-opacity="0.1"/><stop offset="100%" stop-color="%2300d4ff" stop-opacity="0.05"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23a)"/><circle cx="200" cy="300" r="100" fill="%2300d4ff" opacity="0.1"/><circle cx="800" cy="700" r="150" fill="%23ff00ff" opacity="0.08"/></svg>'); 
+            animation: float 20s ease-in-out infinite; 
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+        .hero-content { 
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; 
+            align-items: center; position: relative; z-index: 2; max-width: 1400px; 
+            margin: 0 auto; padding: 0 20px; 
+        }
+        .hero-text h1 { 
+            font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; margin-bottom: 20px; 
+            background: linear-gradient(45deg, #fff 0%, #00d4ff 50%, #ff00ff 100%); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; line-height: 1.1; 
+        }
+        .hero-text p { font-size: 1.4rem; margin-bottom: 30px; opacity: 0.9; max-width: 500px; }
+        .hero-image img { 
+            width: 100%; height: 600px; object-fit: cover; border-radius: 30px; 
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.2); 
+        }
+        .section-title { 
+            text-align: center; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; 
+            margin: 100px 0 80px 0; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; 
+        }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .service-card { 
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; 
+            padding: 50px 30px; text-align: center; transition: all 0.4s ease; 
+            position: relative; overflow: hidden; 
+        }
+        .service-card::before { 
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); 
+            transition: left 0.5s ease; 
+        }
+        .service-card:hover::before { left: 100%; }
+        .service-card:hover { 
+            transform: translateY(-20px); background: rgba(255,255,255,0.1); 
+            border-color: rgba(0,212,255,0.5); box-shadow: 0 30px 60px rgba(0,212,255,0.3); 
+        }
+        .service-icon { 
+            font-size: 4rem; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; margin-bottom: 25px; display: block; 
+        }
+        .service-card h3 { font-size: 1.8rem; font-weight: 600; margin-bottom: 15px; }
+        .service-card p { opacity: 0.9; line-height: 1.7; }
+        
+        /* CONTACT CARDS */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .contact-card { 
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; 
+            padding: 40px 25px; text-align: center; transition: all 0.3s ease; 
+            cursor: pointer; 
+        }
+        .contact-card:hover { 
+            transform: translateY(-10px); background: rgba(255,255,255,0.15); 
+            box-shadow: 0 20px 40px rgba(0,212,255,0.3); 
+        }
+        .contact-icon { 
+            width: 80px; height: 80px; background: linear-gradient(45deg, #00d4ff, #ff00ff); 
+            border-radius: 20px; display: flex; align-items: center; justify-content: center; 
+            margin: 0 auto 20px; font-size: 2rem; box-shadow: 0 10px 30px rgba(0,212,255,0.4); 
+        }
+        
+        @media (max-width: 1024px) { 
+            .hero-content { grid-template-columns: 1fr; gap: 60px; text-align: center; } 
+            .hero-image img { height: 400px; } 
+        }
+        @media (max-width: 768px) { 
+            .nav-container { flex-direction: column; gap: 20px; } 
+            .nav-links { order: 3; flex-wrap: wrap; justify-content: center; } 
+            .social-icons { order: 2; } 
+        }
+        .fade-in { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> | 
+        <a href="about.html">About</a> | 
+        <a href="services.html">Services</a> | 
+        <a href="contact.html">Contact</a>
+        <a href="payments.html">Payments</a>
+    </nav>
+    <!-- NAVBAR (Services Active) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">TARUN</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="payments.html">Payments</a></li>
+                </ul>
+               <div class="social-icons">
+    <!-- 👇 APNE REAL LINKS YAHAN DAALO 👇 -->
+    <a href="https://linkedin.com/in/tarunsharma" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://instagram.com/tarunsharma" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://snapchat.com/add/tarunsharma" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="https://youtube.com/@tarunsharma" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://github.com/tarunsharma" target="_blank"><i class="fab fa-github"></i></a>
+</div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <h1>My Services</h1>
+                <p>Professional frontend development services for your next big project</p>
+            </div>
+            <div class="hero-image fade-in">
+                <!-- SERVICES IMAGE PLACEHOLDER -->
+                <img src="imgtarun.jpeg" alt="Services">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION 1 -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title fade-in">Development Services</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <i class="fas fa-laptop-code service-icon"></i>
+                    <h3>Frontend Development</h3>
+                    <p>Custom responsive websites with HTML5, CSS3, JavaScript, React</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-mobile-alt service-icon"></i>
+                    <h3>Responsive Design</h3>
+                    <p>Mobile-first websites that work perfectly on all devices</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-rocket service-icon"></i>
+                    <h3>Performance Optimization</h3>
+                    <p>Lightning-fast websites with SEO and Lighthouse optimization</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-paint-brush service-icon"></i>
+                    <h3>Modern UI/UX</h3>
+                    <p>Glassmorphism, Neumorphism, cutting-edge design trends</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT METHODS SECTION -->
+    
+               
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Fade-in animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
